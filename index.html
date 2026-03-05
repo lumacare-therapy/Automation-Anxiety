@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Anxiety | Stay Human in an AI World</title>
+    <meta name="description" content="Free tools to navigate anxiety about AI, job automation, and a rapidly changing world. No login, no cost, just clarity when the future feels uncertain.">
+    
+    <!-- Browser Tab Icon - BRAIN -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23ff00ff'>🧠</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Audiowide&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0b1a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Cyberpunk Grid Background */
+        .cyberpunk-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #0d0b1a 0%, #1a1a3a 30%, #2a1a4a 70%, #1a0b2a 100%);
+            background-size: 400% 400%;
+            animation: neonPulse 15s ease infinite;
+        }
+        
+        @keyframes neonPulse {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Neon Grid Overlay */
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 0, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            animation: gridGlitch 4s infinite;
+        }
+        
+        @keyframes gridGlitch {
+            0%, 100% { opacity: 0.3; transform: translate(0, 0); }
+            95% { opacity: 0.4; transform: translate(2px, -1px); }
+            96% { opacity: 0.2; transform: translate(-2px, 1px); }
+            97% { opacity: 0.4; transform: translate(1px, -2px); }
+        }
+        
+        /* Floating Glitch Text */
+        .glitch-texts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .glitch-word {
+            position: absolute;
+            color: rgba(255, 0, 255, 0.1);
+            font-family: 'Audiowide', cursive;
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+            animation: glitchFloat 20s linear infinite;
+            user-select: none;
+        }
+        
+        @keyframes glitchFloat {
+            from {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.2;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            to {
+                transform: translateY(110vh) translateX(100px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Scanning Line */
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, transparent);
+            z-index: 10;
+            animation: scan 8s linear infinite;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background: rgba(13, 11, 26, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+            animation: fadeInDown 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+            border-radius: 60px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+            opacity: 0.5;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { filter: blur(5px); }
+            50% { filter: blur(10px); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 15px #ff00ff);
+            animation: neonBrain 2s infinite;
+        }
+        
+        @keyframes neonBrain {
+            0%, 100% { filter: drop-shadow(0 0 15px #ff00ff); }
+            50% { filter: drop-shadow(0 0 30px #00ffff); }
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 2px;
+            font-family: 'Audiowide', cursive;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Audiowide', cursive;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            transition: width 0.3s;
+            box-shadow: 0 0 10px #ff00ff;
+        }
+        
+        .nav-link:hover {
+            text-shadow: 0 0 15px #ff00ff, 0 0 30px #00ffff;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: rgba(255, 0, 255, 0.1);
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 1s ease 0.2s both;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #00ffff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+        
+        .hero-content {
+            animation: slideInLeft 1s ease 0.3s both;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+            font-family: 'Audiowide', cursive;
+            text-transform: uppercase;
+        }
+        
+        .hero-title span {
+            color: #ff00ff;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+            animation: textGlitch 3s infinite;
+        }
+        
+        @keyframes textGlitch {
+            0%, 100% { transform: translate(0); }
+            95% { transform: translate(-2px, 1px); }
+            96% { transform: translate(2px, -1px); }
+            97% { transform: translate(-1px, -2px); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #ccccff;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+        
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease 0.3s both;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .neon-card {
+            background: rgba(13, 11, 26, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .neon-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.1) 0%, transparent 60%);
+            animation: rotateNeon 20s linear infinite;
+        }
+        
+        @keyframes rotateNeon {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .ai-meter {
+            margin-bottom: 2rem;
+        }
+        
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            color: #ffffff;
+            font-weight: 500;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 1px;
+        }
+        
+        .meter-bar {
+            height: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+        }
+        
+        .meter-fill {
+            height: 100%;
+            width: 67%;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            border-radius: 8px;
+            animation: fillMeter 2s ease-out;
+            position: relative;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .meter-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: scanLine 2s infinite;
+        }
+        
+        @keyframes fillMeter {
+            from { width: 0; }
+            to { width: 67%; }
+        }
+        
+        @keyframes scanLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .ai-fears {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .fear-tag {
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid #ff00ff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fearPulse 0.5s ease forwards;
+            opacity: 0;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+        }
+        
+        .fear-tag:nth-child(1) { animation-delay: 0.1s; }
+        .fear-tag:nth-child(2) { animation-delay: 0.2s; }
+        .fear-tag:nth-child(3) { animation-delay: 0.3s; }
+        .fear-tag:nth-child(4) { animation-delay: 0.4s; }
+        .fear-tag:nth-child(5) { animation-delay: 0.5s; }
+        .fear-tag:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes fearPulse {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: #0d0b1a;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px #ff00ff;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff00ff;
+            color: #ffffff;
+            margin-left: 1rem;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 0, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px #ff00ff;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .stat-card {
+            background: rgba(13, 11, 26, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: #00ffff;
+            box-shadow: 0 0 40px #00ffff;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ff00ff;
+            margin-bottom: 0.5rem;
+            font-family: 'Audiowide', cursive;
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .stat-label {
+            color: #ccccff;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* AI Impact Section */
+        .impact-section {
+            margin-bottom: 6rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-align: center;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #ccccff;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .impact-card {
+            background: rgba(13, 11, 26, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+        
+        .impact-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff00ff;
+            box-shadow: 0 0 40px rgba(255, 0, 255, 0.3);
+        }
+        
+        .impact-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #00ffff;
+            margin-bottom: 0.5rem;
+            font-family: 'Audiowide', cursive;
+            text-shadow: 0 0 20px #00ffff;
+        }
+        
+        .impact-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        
+        /* Fears Section */
+        .fears-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+        
+        .fear-item {
+            background: rgba(13, 11, 26, 0.5);
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            border-radius: 40px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            animation: fadeInItem 0.5s ease forwards;
+            opacity: 0;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.1);
+        }
+        
+        .fear-item:nth-child(1) { animation-delay: 0.1s; }
+        .fear-item:nth-child(2) { animation-delay: 0.2s; }
+        .fear-item:nth-child(3) { animation-delay: 0.3s; }
+        .fear-item:nth-child(4) { animation-delay: 0.4s; }
+        .fear-item:nth-child(5) { animation-delay: 0.5s; }
+        .fear-item:nth-child(6) { animation-delay: 0.6s; }
+        .fear-item:nth-child(7) { animation-delay: 0.7s; }
+        .fear-item:nth-child(8) { animation-delay: 0.8s; }
+        
+        @keyframes fadeInItem {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .fear-item:hover {
+            border-color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateX(10px);
+            box-shadow: 0 0 30px #00ffff;
+        }
+        
+        .fear-icon {
+            font-size: 1.5rem;
+            color: #ff00ff;
+            text-shadow: 0 0 15px #ff00ff;
+        }
+        
+        /* Tools Section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .tool-card {
+            background: rgba(13, 11, 26, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 0 40px #00ffff;
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: neonSpin 8s linear infinite;
+        }
+        
+        @keyframes neonSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .tool-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ff00ff;
+            text-shadow: 0 0 15px #ff00ff;
+        }
+        
+        .tool-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #ccccff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tool-link:hover {
+            color: #00ffff;
+            border-bottom-color: #00ffff;
+            text-shadow: 0 0 15px #00ffff;
+        }
+        
+        /* Future Anxiety Calculator */
+        .anxiety-calc {
+            background: rgba(13, 11, 26, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 0, 255, 0.2);
+        }
+        
+        .calc-title {
+            font-size: 2rem;
+            color: #ff00ff;
+            margin-bottom: 2rem;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .calc-slider {
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            color: #ccccff;
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type=range] {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            border-radius: 4px;
+            -webkit-appearance: none;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 30px #ff00ff;
+            cursor: pointer;
+            border: 2px solid #ff00ff;
+        }
+        
+        .calc-result-box {
+            margin-top: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .calc-result-text {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-family: 'Audiowide', cursive;
+        }
+        
+        .calc-result-highlight {
+            font-size: 2rem;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin: 6rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: rgba(13, 11, 26, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ffff;
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.2);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0d0b1a;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #ffffff;
+        }
+        
+        .author-info p {
+            color: #00ffff;
+            font-size: 0.9rem;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        /* FAQ Section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .faq-item {
+            background: rgba(13, 11, 26, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .faq-item:hover {
+            border-color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .faq-answer {
+            margin-top: 1rem;
+            color: #ccccff;
+            line-height: 1.6;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .faq-toggle {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            color: #ff00ff;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem;
+            background: linear-gradient(135deg, #ff00ff20, #00ffff20);
+            border-radius: 30px;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            box-shadow: 0 0 60px rgba(255, 0, 255, 0.3);
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.2) 0%, transparent 60%);
+            animation: rotateNeon 25s linear infinite;
+        }
+        
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px #ff00ff;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: #0d0b1a;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+            box-shadow: 0 0 40px rgba(255, 0, 255, 0.5);
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 60px #ff00ff;
+        }
+        
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(255, 0, 255, 0.2);
+            padding-top: 3rem;
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 15px #ff00ff);
+        }
+        
+        .footer-logo-text {
+            color: #ffffff;
+            font-family: 'Audiowide', cursive;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        
+        .footer-text {
+            color: #ccccff;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 0, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+        }
+        
+        .social-link:hover {
+            background: #ff00ff;
+            color: #0d0b1a;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px #ff00ff;
+        }
+        
+        .footer-links h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-family: 'Audiowide', cursive;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        
+        .footer-links a {
+            display: block;
+            color: #ccccff;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #00ffff;
+            transform: translateX(5px);
+            text-shadow: 0 0 15px #00ffff;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 2rem 0;
+            color: #666699;
+            border-top: 1px solid rgba(255, 0, 255, 0.1);
+            margin-top: 3rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; text-align: center; }
+            .hero-content { order: 2; }
+            .hero-visual { order: 1; margin-bottom: 2rem; }
+            .impact-grid { grid-template-columns: repeat(2, 1fr); }
+            .tools-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .stats { grid-template-columns: 1fr; }
+            .fears-grid { grid-template-columns: 1fr; }
+            .impact-grid { grid-template-columns: 1fr; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .footer { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .header { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cyberpunk Background -->
+    <div class="cyberpunk-bg"></div>
+    
+    <!-- Neon Grid -->
+    <div class="neon-grid"></div>
+    
+    <!-- Glitch Text -->
+    <div class="glitch-texts" id="glitchTexts"></div>
+    
+    <!-- Scanning Line -->
+    <div class="scan-line"></div>
+    
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <a href="https://lumacare-app.vercel.app" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">LumaCare</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">[HOME]</a>
+                <a href="#" class="nav-link">[FUTURE]</a>
+                <a href="#" class="nav-link">[TOOLS]</a>
+                <a href="#" class="nav-link">[HUMAN]</a>
+            </nav>
+            <div>
+                <span class="badge">⚡ FREE • NO LOGIN</span>
+            </div>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">⚠️ AI ANXIETY IS REAL</div>
+                <h1 class="hero-title">Automation <span>Anxiety</span> is normal</h1>
+                <p class="hero-subtitle">The future is changing fast. Fear of being replaced, left behind, or becoming irrelevant is a valid human response. You're not alone.</p>
+                <a href="https://lumacare-app.vercel.app" class="btn btn-primary">STAY HUMAN →</a>
+                <a href="#learn" class="btn btn-outline">[LEARN MORE]</a>
+            </div>
+            <div class="hero-visual">
+                <div class="neon-card">
+                    <div class="ai-meter">
+                        <div class="meter-label">
+                            <span>AUTOMATION ANXIETY</span>
+                            <span>67%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill"></div>
+                        </div>
+                    </div>
+                    <div class="ai-fears">
+                        <span class="fear-tag"><i class="fas fa-robot"></i> job replacement</span>
+                        <span class="fear-tag"><i class="fas fa-brain"></i> irrelevance</span>
+                        <span class="fear-tag"><i class="fas fa-code"></i> skill loss</span>
+                        <span class="fear-tag"><i class="fas fa-chart-line"></i> inequality</span>
+                        <span class="fear-tag"><i class="fas fa-globe"></i>失控</span>
+                        <span class="fear-tag"><i class="fas fa-question"></i> unknown</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-number">47%</div>
+                <div class="stat-label">fear AI will replace their job</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">72%</div>
+                <div class="stat-label">feel anxious about the future</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">human • valid • seen</div>
+            </div>
+        </section>
+        
+        <!-- AI Impact Section -->
+        <section class="impact-section">
+            <h2 class="section-title">THE SHIFT IS HERE</h2>
+            <p class="section-subtitle">And it's okay to feel unsettled</p>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number">1</div>
+                    <div class="impact-title">Jobs will change</div>
+                    <p style="color: #ccccff;">Not disappear. Evolve. Your adaptability is your superpower.</p>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-number">2</div>
+                    <div class="impact-title">Skills shift</div>
+                    <p style="color: #ccccff;">Human skills (empathy, creativity, connection) become more valuable.</p>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-number">3</div>
+                    <div class="impact-title">New roles emerge</div>
+                    <p style="color: #ccccff;">Jobs that don't exist yet will be created. You can grow into them.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Common Fears -->
+        <section class="fears">
+            <h2 class="section-title">COMMON FEARS</h2>
+            <p class="section-subtitle">Name them to tame them</p>
+            
+            <div class="fears-grid">
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-briefcase"></i></span>
+                    <span>"My job won't exist in 5 years"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-graduation-cap"></i></span>
+                    <span>"I'm too old to learn new skills"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-robot"></i></span>
+                    <span>"AI is smarter than me"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-users"></i></span>
+                    <span>"I'll be left behind"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-child"></i></span>
+                    <span>"My kids will struggle"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-home"></i></span>
+                    <span>"I won't afford basic needs"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-heart"></i></span>
+                    <span>"Human connection will die"</span>
+                </div>
+                <div class="fear-item">
+                    <span class="fear-icon"><i class="fas fa-question"></i></span>
+                    <span>"I don't know what to do"</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Future Anxiety Calculator -->
+        <section class="anxiety-calc">
+            <h3 class="calc-title">FUTURE ANXIETY INDEX</h3>
+            <div class="calc-slider">
+                <div class="slider-label">
+                    <span>Less anxious</span>
+                    <span>More anxious</span>
+                </div>
+                <input type="range" id="anxietySlider" min="0" max="10" value="7">
+            </div>
+            <div class="calc-result-box" id="anxietyResult">
+                <div class="calc-result-text">Your anxiety level:</div>
+                <div class="calc-result-highlight">7/10 - You're not alone</div>
+                <p style="color: #ccccff; margin-top: 1rem;">Most people score between 6-8. This is a collective experience.</p>
+            </div>
+        </section>
+        
+        <!-- Tools Section -->
+        <section class="tools">
+            <h2 class="section-title">HUMAN TOOLS</h2>
+            <p class="section-subtitle">Stay grounded in a changing world</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">🧘</div>
+                    <h3 class="tool-title">Box Breathing</h3>
+                    <p style="color: #ccccff; margin: 1rem 0;">Calm your nervous system when future fears spike.</p>
+                    <a href="https://lumacare-app.vercel.app" class="tool-link">[ACTIVATE]</a>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">🧠</div>
+                    <h3 class="tool-title">Cognitive Reframing</h3>
+                    <p style="color: #ccccff; margin: 1rem 0;">Challenge catastrophic thoughts about the future.</p>
+                    <a href="https://lumacare-app.vercel.app" class="tool-link">[ACTIVATE]</a>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon">🌱</div>
+                    <h3 class="tool-title">Grounding</h3>
+                    <p style="color: #ccccff; margin: 1rem 0;">5-4-3-2-1 to come back to the present moment.</p>
+                    <a href="https://lumacare-app.vercel.app" class="tool-link">[ACTIVATE]</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2 class="section-title">HUMAN VOICES</h2>
+            <p class="section-subtitle">You're not the only one feeling this</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I was paralyzed by fear of AI taking my design job. The breathing exercises helped me think clearly. I'm now learning to work WITH AI, not against it."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Maya</h4>
+                            <p>Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"At 52, I felt too old to adapt. The cognitive reframing helped me see my experience as valuable, not obsolete. I'm now mentoring juniors on human skills."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div class="author-info">
+                            <h4>James</h4>
+                            <p>Project Manager</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The grounding technique brings me back when I spiral about my kids' future. I can't control the world, but I can control how I show up today."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">L</div>
+                        <div class="author-info">
+                            <h4>Lisa</h4>
+                            <p>Parent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section class="faq">
+            <h2 class="section-title">[SYSTEM_FAQ]</h2>
+            <p class="section-subtitle">Common questions about automation anxiety</p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is it normal to fear automation?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes. Every major technological shift in history has caused anxiety. It's a normal human response to uncertainty.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Will AI really replace my job?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Some tasks will be automated, but jobs that require human connection, creativity, and complex problem-solving will evolve, not disappear.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What skills should I develop?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Emotional intelligence, adaptability, creativity, and critical thinking. These are the skills AI can't replicate.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is this really free?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes. All tools are completely free. No login, no credit card. Just human support for humans.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">HUMAN > MACHINE</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto; position: relative; z-index: 1;">Free tools to stay grounded, clear, and human in an automated world.</p>
+            <a href="https://lumacare-app.vercel.app" class="cta-button">STAY HUMAN →</a>
+        </section>
+        
+        <!-- Footer with Logo -->
+        <footer class="footer">
+            <div>
+                <div class="footer-logo">
+                    <span class="footer-logo-icon">🧠</span>
+                    <span class="footer-logo-text">LumaCare</span>
+                </div>
+                <p class="footer-text">Human-first mental wellness. No login, no cost, just connection.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>TOOLS</h4>
+                <a href="https://lumacare-app.vercel.app">Box Breathing</a>
+                <a href="https://lumacare-app.vercel.app">Cognitive Reframing</a>
+                <a href="https://lumacare-app.vercel.app">Grounding</a>
+                <a href="https://lumacare-app.vercel.app">SOS Calm</a>
+            </div>
+            
+            <div class="footer-links">
+                <h4>RESOURCES</h4>
+                <a href="#">Blog</a>
+                <a href="#">Future of Work</a>
+                <a href="#">FAQ</a>
+                <a href="#">Contact</a>
+            </div>
+            
+            <div class="footer-links">
+                <h4>LEGAL</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+            </div>
+        </footer>
+        
+        <div class="copyright">
+            © 2026 LumaCare. Made with 💜 for humans navigating the future.
+        </div>
+    </div>
+    
+    <script>
+        // Glitch Text
+        const glitchContainer = document.getElementById('glitchTexts');
+        const glitchWords = ['AI', 'ROBOT', 'FUTURE', 'CHANGE', 'HUMAN', 'FEAR', 'HOPE', 'ADAPT', 'LEARN', 'GROW'];
+        
+        for (let i = 0; i < 25; i++) {
+            const glitch = document.createElement('div');
+            glitch.className = 'glitch-word';
+            glitch.textContent = glitchWords[Math.floor(Math.random() * glitchWords.length)];
+            glitch.style.left = Math.random() * 100 + '%';
+            glitch.style.fontSize = (Math.random() * 60 + 20) + 'px';
+            glitch.style.animationDuration = (Math.random() * 15 + 15) + 's';
+            glitch.style.animationDelay = Math.random() * 10 + 's';
+            glitch.style.opacity = 0.05 + Math.random() * 0.1;
+            glitchContainer.appendChild(glitch);
+        }
+        
+        // Anxiety Calculator
+        const anxietySlider = document.getElementById('anxietySlider');
+        const anxietyResult = document.getElementById('anxietyResult');
+        
+        function updateAnxiety() {
+            const value = anxietySlider.value;
+            let message = '';
+            let highlight = '';
+            
+            if (value <= 3) {
+                message = "You're feeling grounded. That's great! Use this calm to help others.";
+                highlight = `${value}/10 - Centered`;
+            } else if (value <= 6) {
+                message = "Moderate anxiety. Normal and manageable. Try some grounding techniques.";
+                highlight = `${value}/10 - Aware`;
+            } else {
+                message = "This is heavy. You're not alone. Most people are here with you. Breathe.";
+                highlight = `${value}/10 - You're human`;
+            }
+            
+            anxietyResult.innerHTML = `
+                <div class="calc-result-text">Your anxiety level:</div>
+                <div class="calc-result-highlight">${highlight}</div>
+                <p style="color: #ccccff; margin-top: 1rem;">${message}</p>
+            `;
+        }
+        
+        anxietySlider.addEventListener('input', updateAnxiety);
+        
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+                const toggle = item.querySelector('.faq-toggle');
+                toggle.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
